@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Imperial Forge — ร้านโมเดล Miniature แนว Grimdark Sci-Fi</title>
+<meta name="description" content="Imperial Forge — โมเดล Miniature แนว Sci-Fi เกรดพรีเมียมสำหรับนักสะสมและนักเล่น Tabletop Wargame หลอมกองทัพของคุณในดินแดนแกร์มดาร์ก">
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;900&family=Sarabun:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">ข้ามไปเนื้อหาหลัก</a>
+
+<!-- ===== Shared SVG defs: the Forge Seal (signature emblem) ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="forge-seal" viewBox="0 0 100 100">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="50" cy="50" r="46"/>
+        <circle cx="50" cy="50" r="38"/>
+        <g>
+          <path d="M50 4 L54 14 L46 14 Z"/>
+          <path d="M50 96 L54 86 L46 86 Z"/>
+          <path d="M4 50 L14 54 L14 46 Z"/>
+          <path d="M96 50 L86 54 L86 46 Z"/>
+          <path d="M18 18 L26 24 L21 27 Z"/>
+          <path d="M82 82 L74 76 L79 73 Z"/>
+          <path d="M18 82 L24 74 L27 79 Z"/>
+          <path d="M82 18 L76 26 L73 21 Z"/>
+        </g>
+        <circle cx="50" cy="50" r="26" stroke-width="1"/>
+        <path d="M50 26 L58 46 L50 74 L42 46 Z" stroke-width="1.6"/>
+        <path d="M26 50 L46 42 L74 50 L46 58 Z" stroke-width="1.6" opacity="0.75"/>
+        <circle cx="50" cy="50" r="5.5" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ===== Navbar ===== -->
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a href="index.html" class="navbar__brand">
+      <svg class="seal" style="color: var(--c-gold)"><use href="#forge-seal"/></svg>
+      IMPERIAL <strong>FORGE</strong>
+    </a>
+
+    <nav class="navbar__links" aria-label="เมนูหลัก">
+      <a href="index.html" aria-current="page">หน้าแรก</a>
+      <a href="shop.html">ร้านค้า</a>
+      <a href="categories.html">กองทัพ</a>
+      <a href="about.html">เกี่ยวกับเรา</a>
+      <a href="contact.html">ติดต่อเรา</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <button class="icon-btn" id="searchToggle" aria-label="ค้นหาสินค้า" aria-haspopup="dialog">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+      <a href="wishlist.html" class="icon-btn" aria-label="รายการที่ถูกใจ">
+        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+        <span class="count" id="wishlistCount">0</span>
+      </a>
+      <a href="cart.html" class="icon-btn" aria-label="ตะกร้าสินค้า">
+        <i class="fa-solid fa-cart-shopping" aria-hidden="true"></i>
+        <span class="count" id="cartCount">0</span>
+      </a>
+      <button class="navbar__toggle" id="navToggle" aria-label="เปิดเมนู" aria-haspopup="true" aria-expanded="false">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ===== Mobile drawer ===== -->
+<div class="nav-drawer" id="navDrawer">
+  <div class="nav-drawer__scrim" data-close-drawer></div>
+  <div class="nav-drawer__panel" role="dialog" aria-modal="true" aria-label="เมนูเว็บไซต์">
+    <button class="nav-drawer__close" id="navDrawerClose" aria-label="ปิดเมนู">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+    <nav class="nav-drawer__links" aria-label="เมนูมือถือ">
+      <a href="index.html">หน้าแรก</a>
+      <a href="shop.html">ร้านค้า</a>
+      <a href="categories.html">กองทัพ</a>
+      <a href="about.html">เกี่ยวกับเรา</a>
+      <a href="contact.html">ติดต่อเรา</a>
+      <a href="faq.html">คำถามที่พบบ่อย</a>
+    </nav>
+    <div class="nav-drawer__actions">
+      <a href="wishlist.html" class="btn btn--ghost btn--block btn--sm">รายการที่ถูกใจ</a>
+      <a href="cart.html" class="btn btn--gold btn--block btn--sm">ตะกร้าสินค้า</a>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Search flyout ===== -->
+<div class="search-flyout" id="searchFlyout" role="dialog" aria-modal="true" aria-label="ค้นหา">
+  <button class="search-flyout__close" id="searchClose" aria-label="ปิดการค้นหา">
+    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+  </button>
+  <div class="search-flyout__box">
+    <form action="shop.html" method="get" id="searchForm">
+      <i class="fa-solid fa-magnifying-glass" style="color: var(--c-gold)" aria-hidden="true"></i>
+      <input type="search" name="q" id="searchInput" placeholder="ค้นหาสินค้าในคลัง…" autocomplete="off">
+    </form>
+    <p class="search-flyout__hint">ลองค้นหา “Iron Legion”, “ฉาก terrain” หรือ “สีทาโมเดล”</p>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero__backdrop" aria-hidden="true"></div>
+    <div class="hero__grid" aria-hidden="true"></div>
+    <svg class="hero__seal" style="color: var(--c-gold)" aria-hidden="true"><use href="#forge-seal"/></svg>
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <div class="hero__content container">
+      <span class="hero__classified">ลับเฉพาะ · IF-CODEX · เกรดนักสะสม · Northlands Registry</span>
+      <svg class="hero__eye" aria-hidden="true"><use href="#forge-seal"/></svg>
+      <h1 class="hero__title">IMPERIAL<span class="accent">FORGE</span></h1>
+      <p class="hero__tagline">"เพื่อจักรพรรดิ เพื่อโมเดลของเรา"</p>
+      <p class="hero__desc">โมเดล Miniature แนว Sci-Fi ฉากประกอบ และสีทาโมเดล งานฝีมือประณีต สำหรับนักสะสมและผู้บัญชาการบนโต๊ะรบที่อยากสร้างกองทัพให้อยู่ยงข้ามพันสมรภูมิ</p>
+      <div class="hero__actions">
+        <a href="shop.html" class="btn btn--gold">เลือกซื้อคอลเลกชัน</a>
+        <a href="categories.html" class="btn btn--ghost">สำรวจกองทัพ</a>
+      </div>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true">
+      <span>เลื่อนลง</span>
+      <span class="line"></span>
+    </div>
+  </section>
+
+  <!-- ===== Marquee strip ===== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span><i class="fa-solid fa-diamond"></i>ส่งฟรีเมื่อสั่งครบ ฿2,500</span>
+      <span><i class="fa-solid fa-diamond"></i>หล่อขึ้นรูปด้วยเรซินและพลาสติกเกรดพรีเมียม</span>
+      <span><i class="fa-solid fa-diamond"></i>สินค้าใหม่เข้าทุกสัปดาห์</span>
+      <span><i class="fa-solid fa-diamond"></i>รับทาสีโดยทีม Forge Guild</span>
+      <span><i class="fa-solid fa-diamond"></i>ส่งฟรีเมื่อสั่งครบ ฿2,500</span>
+      <span><i class="fa-solid fa-diamond"></i>หล่อขึ้นรูปด้วยเรซินและพลาสติกเกรดพรีเมียม</span>
+      <span><i class="fa-solid fa-diamond"></i>สินค้าใหม่เข้าทุกสัปดาห์</span>
+      <span><i class="fa-solid fa-diamond"></i>รับทาสีโดยทีม Forge Guild</span>
+    </div>
+  </div>
+
+  <!-- ===== Categories ===== -->
+  <section class="section" id="categories">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="tag-num">§ ๐๑</span> เลือกฝ่ายที่คุณภักดี</p>
+          <h2>กองทัพแห่ง Forge</h2>
+        </div>
+        <p class="section-sub">หกฝ่ายศึก หนึ่งจักรวาลแกร์มดาร์ก ทุกกองทัพหล่อ ตกแต่งฐาน และพร้อมลงสนามรบทันที</p>
+      </div>
+      <div class="section-rule"></div>
+      <div class="category-grid" id="categoryGrid"><!-- injected by main.js --></div>
+    </div>
+  </section>
+
+  <!-- ===== Featured products ===== -->
+  <section class="section section--charcoal" id="featured">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <p class="eyebrow"><span class="tag-num">§ ๐๒</span> จากโรงหลอมของเรา</p>
+          <h2>สินค้าแนะนำ</h2>
+        </div>
+        <a href="shop.html" class="btn btn--ghost btn--sm">ดูสินค้าทั้งหมด</a>
+      </div>
+      <div class="section-rule"></div>
+      <div class="product-grid" id="featuredGrid"><!-- injected by main.js --></div>
+    </div>
+  </section>
+
+  <!-- ===== Promo band ===== -->
+  <section class="promo">
+    <div class="container promo__grid">
+      <div class="reveal">
+        <p class="eyebrow promo__eyebrow"><span class="tag-num">§ ๐๓</span> บริการทาสีจาก Forge Guild</p>
+        <h2>ให้ทีม Guild ทาสีกองทัพของคุณ</h2>
+        <p>ส่งชิ้นงานที่ยังไม่ประกอบมาให้เรา ทีมช่างสี Forge Guild จะคืนโมเดลให้คุณในสภาพพร้อมรบ ตกแต่งฐาน และเคลือบเงา ทั้งเกรดเล่นบนโต๊ะหรือเกรดโชว์</p>
+        <div class="promo__actions">
+          <a href="contact.html" class="btn btn--gold">ขอรับบริการทาสี</a>
+        </div>
+      </div>
+      <div class="promo__panel reveal" aria-hidden="true">
+        <svg class="seal" style="color: var(--c-gold)"><use href="#forge-seal"/></svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a href="index.html" class="footer-brand">
+          <svg class="seal" style="color: var(--c-gold)"><use href="#forge-seal"/></svg>
+          IMPERIAL FORGE
+        </a>
+        <p class="footer-tagline">เพื่อจักรพรรดิ เพื่อโมเดลของเรา</p>
+        <div class="footer-social">
+          <a href="#" class="icon-btn" aria-label="Instagram"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+          <a href="#" class="icon-btn" aria-label="YouTube"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+          <a href="#" class="icon-btn" aria-label="Discord"><i class="fa-brands fa-discord" aria-hidden="true"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>ร้านค้า</h4>
+        <ul>
+          <li><a href="shop.html">สินค้าทั้งหมด</a></li>
+          <li><a href="categories.html">กองทัพ</a></li>
+          <li><a href="shop.html?sort=newest">สินค้ามาใหม่</a></li>
+          <li><a href="wishlist.html">รายการที่ถูกใจ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>ช่วยเหลือ</h4>
+        <ul>
+          <li><a href="faq.html">คำถามที่พบบ่อย</a></li>
+          <li><a href="contact.html">ติดต่อเรา</a></li>
+          <li><a href="cart.html">การจัดส่งและคืนสินค้า</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>เกี่ยวกับ Forge</h4>
+        <ul>
+          <li><a href="about.html">เรื่องราวของเรา</a></li>
+          <li><a href="contact.html">บริการทาสี</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Imperial Forge — โปรเจกต์ E-Commerce ของนักศึกษา ไม่มีความเกี่ยวข้องกับ Games Workshop</span>
+      <span>สร้างขึ้นเพื่อโต๊ะสงคราม</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span id="toastMsg"></span></div>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
